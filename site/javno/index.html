@@ -15,8 +15,8 @@
 <meta property="og:description" content="Moja zgodba o mesecu dni na Japonskem s tremi prijateljicami. Beri, kako nam gre, dan za dnem, z utrinki in zanimivostmi o krajih.">
 <meta property="og:url" content="https://klemen-glitch.github.io/japonska-mesec-za-duso/javno/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://clpwjvcuvpnjtkxokkqh.supabase.co/storage/v1/object/public/trip_album/japonska/kurashiki/splosno/a60fdc14-ef9a-4b0a-b1d2-d583ace5cf38.jpg">
-<meta name="twitter:image" content="https://clpwjvcuvpnjtkxokkqh.supabase.co/storage/v1/object/public/trip_album/japonska/kurashiki/splosno/a60fdc14-ef9a-4b0a-b1d2-d583ace5cf38.jpg">
+<meta property="og:image" content="https://clpwjvcuvpnjtkxokkqh.supabase.co/storage/v1/object/public/trip_album/japonska/osaka/splosno/6ff5b461-a59f-41ea-ac8b-0bd92c943802.jpg">
+<meta name="twitter:image" content="https://clpwjvcuvpnjtkxokkqh.supabase.co/storage/v1/object/public/trip_album/japonska/osaka/splosno/6ff5b461-a59f-41ea-ac8b-0bd92c943802.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23c9372c'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -154,7 +154,7 @@ button{font:inherit;color:inherit}
 /* spodnja vrstica */
 .dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:40;display:flex;gap:6px;padding:6px;background:rgba(29,34,54,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .45s var(--ease)}
 .dock.on{transform:translate(-50%,0)}
-.dock button{border:0;background:transparent;color:#fff;font-weight:700;font-size:15px;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dock a,.dock button{border:0;background:transparent;color:#fff;font-weight:700;font-size:15px;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .dock button.pri{background:var(--acc)}
 
 /* listi (bottom sheet) */
@@ -304,6 +304,7 @@ footer .btn{margin-bottom:18px}
       <div class="stat"><b id="sPh">–</b><span>fotografij</span></div>
       <div class="stat"><b id="sSt">–</b><span>zgodb</span></div>
     </div>
+    <a class="ani" href="predstavitev/" style="animation-delay:.65s;display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#c9372c;color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;box-shadow:0 10px 28px rgba(201,55,44,.35)">▶ Poglej predstavitev</a>
     <div class="prog ani" style="animation-delay:.6s" aria-hidden="true"><i id="prog"></i></div>
     <div class="cta ani" style="animation-delay:.7s"><a class="btn" href="#potopis">📖 Začni brati</a><button class="btn ghost" id="share" type="button">📤 Deli</button></div>
   </div>
@@ -402,6 +403,7 @@ footer .btn{margin-bottom:18px}
 <div class="dock" id="dock" role="toolbar" aria-label="Hitri ukazi">
   <button type="button" id="dDays">📅 Dnevi</button>
   <button type="button" id="dTop">↑</button>
+  <a href="predstavitev/" style="text-decoration:none">▶ Predstavi</a>
   <button type="button" class="pri" id="dShare">📤 Deli</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -486,7 +488,7 @@ function storyHtml(s,feat){
   }
   h+='<div class="txt'+(long?" clamp":"")+'">'+paras+'</div>'+(long?'<button class="more" type="button">Preberi več ↓</button>':"");
   if(EDIT)h+='<div class="ed" data-iso="'+s.iso+'"><button type="button" class="btn sm" data-a="edit">✏️ Uredi</button><button type="button" class="btn alt sm" data-a="hide">'+(s.hide?"👁️ Pokaži dan":"🙈 Skrij dan")+'</button><button type="button" class="btn alt sm wide" data-a="share">📤 Deli ta dan</button></div>';
-  else if(!empty)h+='<div class="sh"><button type="button" class="btn" data-share="'+s.iso+'">📤 Deli ta dan</button></div>';
+  else if(!empty)h+='<div class="sh"><button type="button" class="btn" data-share="'+s.iso+'">📤 Deli ta dan</button><a class="btn alt" style="text-decoration:none" href="predstavitev/?dan='+s.iso+'">▶ Predstavitev</a></div>';
   return h+'</article>';
 }
 function wire(root){

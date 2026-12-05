@@ -107,6 +107,11 @@ def build(site_dir):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
+    pres = os.path.join(HERE, "public", "predstavitev.html")
+    if os.path.exists(pres):
+        os.makedirs(os.path.join(out, "predstavitev"), exist_ok=True)
+        with open(pres, encoding="utf-8") as f, open(os.path.join(out, "predstavitev", "index.html"), "w", encoding="utf-8") as g:
+            g.write(f.read())
     n = 0
     for s in stories:
         t = "Dan %s: %s — Mesec za dušo" % (s["day"], s.get("title") or "")
