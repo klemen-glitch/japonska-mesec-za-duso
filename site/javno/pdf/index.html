@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mesec za dušo · PDF</title>
+<style>
+:root{--ink:#1d1a17;--mute:#7a6f63;--shu:#c9372c;--gold:#b8924a;--paper:#fbf7ef;--washi:#f3ead9;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2a2420;color:var(--ink);font:12.5px/1.5 var(--sans)}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;background:#14110f;color:#fff;font:600 14px var(--sans)}
+.bar button,.bar a{background:var(--shu);color:#fff;border:0;border-radius:99px;padding:10px 18px;font:700 14px var(--sans);text-decoration:none;cursor:pointer}
+.bar a{background:transparent;border:1px solid rgba(255,255,255,.35)}
+.bar .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.bar .tabs a.on{background:#fff;color:#14110f;border-color:#fff}
+main{padding:70px 0 40px}
+.page{background:var(--paper);margin:18px auto;width:297mm;max-width:calc(100vw - 24px);height:210mm;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.port{width:210mm;height:auto;min-height:297mm;padding:16mm 16mm 18mm}
+.dark{background:#16120f;color:#fff}
+.dark .sub{color:#e6d6b8}
+@media print{
+  html,body{background:#fff}
+  .bar{display:none}
+  main{padding:0}
+  .page{margin:0;box-shadow:none;max-width:none;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto}
+}
+@page{margin:0}
+.pl{position:absolute;inset:0;padding:14mm 16mm 12mm;display:flex;flex-direction:column}
+.kicker{font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--shu)}
+.dark .kicker{color:#f2b3a9}
+h1{font:700 44px/1.05 var(--serif);margin:6px 0 8px}
+h2{font:700 30px/1.1 var(--serif);margin:4px 0 6px}
+.meta{font:italic 14px var(--serif);color:var(--gold);margin-bottom:8px}
+.dark .meta{color:#e6c886}
+.kanji{position:absolute;right:16mm;top:10mm;writing-mode:vertical-rl;font:700 96px/1 var(--serif);color:rgba(255,255,255,.12)}
+.bgimg{position:absolute;inset:0;background:center/cover no-repeat}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.2),rgba(22,18,15,.92) 75%)}
+ul.b{margin:6px 0 0;padding:0;list-style:none}
+ul.b li{position:relative;padding:3px 0 3px 16px;font-size:13.5px;line-height:1.45}
+ul.b li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--shu)}
+.dark ul.b li{color:#f6efe2}
+.info{margin-top:10px;background:#f2e6cf;border-left:4px solid var(--shu);padding:8px 10px;font-size:12px;border-radius:3px}
+.info b{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--shu);margin-bottom:2px}
+.gal{display:grid;gap:5mm;min-height:0;flex:1}
+.gal figure{margin:0;background:#e9dfcc;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.gal img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.g1{grid-template-columns:1fr}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g3 figure:first-child{grid-row:span 2}.g4{grid-template-columns:1fr 1fr}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;display:flex;justify-content:space-between;font-size:10px;color:var(--mute)}
+.dark .foot{color:#bfae92}
+.route{list-style:none;padding:0;margin:14px 0 0;columns:2;column-gap:12mm}
+.route li{padding:4px 0 4px 18px;position:relative;break-inside:avoid;font-size:13px}
+.route li::before{content:"";position:absolute;left:2px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--shu)}
+.route b{font-family:var(--serif);font-size:15px}
+.route span{color:var(--mute);margin-left:4px;font-size:11.5px}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats div{background:rgba(255,255,255,.08);padding:8px 12px;border-radius:4px;min-width:90px}
+.stats b{display:block;font:700 24px/1 var(--serif)}
+.stats span{font-size:11px;color:#e6d6b8}
+/* dokument (celotna pot) */
+.doc .dayhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-top:12px}
+.doc .dayhead .n{font:700 11px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--shu)}
+.doc .txt p{margin:0 0 8px;font-size:12.5px;line-height:1.6}
+.doc .pics{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:8px}
+.doc .pics figure{margin:0;background:#e9dfcc;height:62mm;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px}
+.doc .pics img{max-width:100%;max-height:100%;object-fit:contain}
+.doc .day{break-inside:auto}
+.doc .station{margin-top:14px;padding:6px 10px;background:#16120f;color:#fff;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="tabs">
+    <a href="#" data-v="pot" id="tPot">📄 Celotna pot</a>
+    <a href="#" data-v="predstavitev" id="tPres">🎞️ Predstavitev</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="../">← Nazaj</a>
+    <button id="pr" type="button">🖨️ Shrani kot PDF</button>
+  </div>
+</div>
+<main id="root"><p style="color:#fff;text-align:center;padding:40px">Nalagam …</p></main>
+
+<script>
+(function(){
+"use strict";
+var SB="https://clpwjvcuvpnjtkxokkqh.supabase.co",KEY="sb_publishable_izP9L69-Yrlc3U_uNhc29A_aoG_d8uz";
+var MON=["januar","februar","marec","april","maj","junij","julij","avgust","september","oktober","november","december"];
+var DAN=["nedelja","ponedeljek","torek","sreda","četrtek","petek","sobota"];
+var MODE=new URLSearchParams(location.search).get("vrsta")==="predstavitev"?"predstavitev":"pot";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function url(p){return SB+"/storage/v1/object/public/trip_album/"+p.split("/").map(encodeURIComponent).join("/")}
+function dl(iso){var p=iso.split("-");return parseInt(p[2],10)+". "+MON[parseInt(p[1],10)-1]+" "+p[0]}
+function dw(iso){var d=new Date(iso+"T12:00:00");return DAN[d.getDay()]}
+function paras(body){return (body||"").split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean)}
+function info(p){return p.indexOf("ℹ️")===0}
+function sentences(body,max){var out=[];paras(body).forEach(function(p){if(info(p))return;var t=p.replace(/\s+/g," ");var m=t.split(/(?<=[.!?…])\s+(?=[A-ZČŠŽ»„“"(])/)[0];if(m.length>3)out.push(m)});return out.slice(0,max)}
+function infoText(body){return paras(body).filter(info).map(function(p){return p.replace(/^ℹ️\s*/,"")})}
+var KANJI={"Tokio":"東京","Fuji":"富士","Minobu":"身延","Izu":"伊豆","Kumano Kodo":"熊野","Shingu":"新宮","Gojō":"五條","Koya-san":"高野山","Kyoto":"京都","Osaka":"大阪","Kurashiki":"倉敷","Hirošima":"広島","Iya":"祖谷","Osaka · pot domov":"大阪"};
+var IMGS={"Tokio":"tokio","Fuji":"kawaguchiko","Minobu":"minobusan","Izu":"izu","Kumano Kodo":"kumano","Koya-san":"koyasan","Kyoto":"kyoto","Osaka":"osaka","Hirošima":"hiroshima","Iya":"iya"};
+function stationImg(s){return IMGS[s]?"../jp-xyna9tg2e/images/"+IMGS[s]+".jpg":""}
+
+function groups(st){var out=[],cur=null;st.forEach(function(s){var n=s.station||"Potovanje";if(!cur||cur.n!==n){cur={n:n,days:[]};out.push(cur)}cur.days.push(s)});return out}
+function figs(ps,cls){return '<div class="gal '+cls+'">'+ps.map(function(p){return'<figure><img src="'+url(p)+'" alt="" loading="eager"></figure>'}).join("")+'</div>'}
+function gridCls(n){return n===1?"g1":n===2?"g2":n===3?"g3":"g4"}
+
+/* PREDSTAVITEV: ležeče strani */
+function presentation(d){
+  var st=d.stories||[],gs=groups(st),h="",total=0;st.forEach(function(s){total+=(s.photos||[]).length});
+  h+='<section class="page dark"><div class="bgimg" style="background-image:url(\''+(st.find(function(s){return s.photos&&s.photos.length})?url(st.find(function(s){return s.photos&&s.photos.length}).photos[0]):"")+'\');opacity:.35"></div><div class="shade"></div><div class="pl" style="justify-content:center">'
+   +'<div class="kicker">Potopis · Japonska</div><h1>Mesec za dušo</h1><div class="meta">Zapiski Magde z Japonske · 3. november – 2. december 2026</div>'
+   +'<div class="stats"><div><b>'+st.length+'</b><span>zapisov</span></div><div><b>'+total+'</b><span>fotografij</span></div><div><b>'+gs.length+'</b><span>postaj</span></div></div></div></section>';
+  h+='<section class="page"><div class="pl"><div class="kicker">Pot</div><h2>Naša pot po Japonski</h2><ul class="route">'+gs.map(function(g){var a=g.days[0].iso,b=g.days[g.days.length-1].iso;return'<li><b>'+esc(g.n)+'</b><span>'+(KANJI[g.n]||"")+'  ·  '+dl(a)+(a!==b?" – "+dl(b):"")+'</span></li>'}).join("")+'</ul></div><div class="foot"><span>Mesec za dušo</span><span>1</span></div></section>';
+  gs.forEach(function(g){
+    var lead=null;g.days.some(function(s){if(s.photos&&s.photos.length){lead=s.photos[0];return true}});
+    var bgUrl=stationImg(g.n)||(lead?url(lead):"");
+    h+='<section class="page dark"><div class="bgimg" style="background-image:url(\''+bgUrl+'\')"></div><div class="shade"></div><div class="kanji">'+esc(KANJI[g.n]||"")+'</div><div class="pl" style="justify-content:flex-end"><div class="kicker">Postaja</div><h1>'+esc(g.n)+'</h1><div class="meta">'+dl(g.days[0].iso)+(g.days.length>1?" – "+dl(g.days[g.days.length-1].iso):"")+' · '+g.days.length+(g.days.length===1?" dan":g.days.length===2?" dneva":" dni")+'</div><ul class="b">'+g.days.flatMap(function(s){return sentences(s.body,1)}).slice(0,4).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></div></section>';
+    g.days.forEach(function(s){
+      var ph=(s.photos||[]),first=ph.slice(0,4),rest=ph.slice(4);
+      var txt=sentences(s.body,4),inf=infoText(s.body);
+      h+='<section class="page"><div class="pl" style="padding-bottom:16mm">'
+        +'<div class="kicker">Dan '+esc(s.day)+' · '+esc(g.n)+(KANJI[g.n]?" "+KANJI[g.n]:"")+'</div><h2>'+esc(s.title)+'</h2><div class="meta">'+esc(dw(s.iso))+', '+dl(s.iso)+'  ·  📍 '+esc(g.n)+'</div>'
+        +(first.length?figs(first,gridCls(first.length)):'<div style="flex:1"></div>')
+        +'<ul class="b" style="flex:none;margin-top:8px">'+txt.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>'
+        +(inf.length?'<div class="info"><b>ℹ️ Zanimivost o kraju</b>'+inf.map(function(x){return esc(x)}).join("<br>")+'</div>':"")
+        +'<div class="foot"><span>'+esc(s.title)+'</span><span>'+ph.length+' fotografij</span></div></div></section>';
+      for(var i=0;i<rest.length;i+=6){
+        h+='<section class="page"><div class="pl"><div class="kicker">Dan '+esc(s.day)+' · '+esc(g.n)+' · nadaljevanje</div><h2>'+esc(s.title)+'</h2><div class="meta">'+dl(s.iso)+'</div>'+figs(rest.slice(i,i+6),"g4").replace('class="gal g4"','class="gal" style="grid-template-columns:1fr 1fr 1fr;grid-auto-rows:1fr"')+'<div class="foot"><span>'+esc(g.n)+'</span><span>'+dl(s.iso)+'</span></div></div></section>';
+      }
+    });
+  });
+  h+='<section class="page dark"><div class="pl" style="justify-content:center;align-items:center;text-align:center"><div class="kicker">Konec</div><h1 style="font-size:52px">ありがとう日本</h1><div class="meta">Hvala, Japonska · Magda, Helena, Marjetica, Ljuba</div></div></section>';
+  return h;
+}
+
+/* CELOTNA POT: portret, besedilo + slike */
+function document_(d){
+  var st=d.stories||[],gs=groups(st),total=0;st.forEach(function(s){total+=(s.photos||[]).length});
+  var h='<section class="page port dark" style="min-height:297mm;height:auto"><div class="kicker" style="margin-top:50mm">Potopis</div><h1 style="font-size:56px">Mesec za dušo</h1><div class="meta" style="font-size:17px">Zapiski Magde z Japonske</div><p style="font-size:15px;color:#e6d6b8;margin-top:10mm">3. november – 2. december 2026 · '+gs.length+' postaj · '+st.length+' zapisov · '+total+' fotografij</p><ul class="route" style="columns:1;margin-top:14mm">'+gs.map(function(g){var a=g.days[0].iso,b=g.days[g.days.length-1].iso;return'<li style="color:#f6efe2"><b style="color:#fff">'+esc(g.n)+'</b><span style="color:#e6d6b8">'+dl(a)+(a!==b?" – "+dl(b):"")+'</span></li>'}).join("")+'</ul></section>';
+  gs.forEach(function(g){
+    h+='<section class="page port doc" style="height:auto;min-height:0"><div class="station">📍 Postaja: '+esc(g.n)+(KANJI[g.n]?" · "+KANJI[g.n]:"")+'  ·  '+dl(g.days[0].iso)+(g.days.length>1?" – "+dl(g.days[g.days.length-1].iso):"")+'</div>';
+    g.days.forEach(function(s){
+      var ph=s.photos||[];
+      h+='<div class="day"><div class="dayhead"><div><div class="n">Dan '+esc(s.day)+'</div><h2 style="margin:0;font-size:24px">'+esc(s.title)+'</h2></div><div class="meta" style="margin:0 0 4px;text-align:right">'+esc(dw(s.iso))+', '+dl(s.iso)+'<br>📍 '+esc(g.n)+'</div></div>'
+        +'<div class="txt" style="margin-top:8px">'+paras(s.body).filter(function(p){return!info(p)}).map(function(p){return'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>'}).join("")+'</div>'
+        +infoText(s.body).map(function(x){return'<div class="info"><b>ℹ️ Zanimivost o kraju</b>'+esc(x)+'</div>'}).join("")
+        +(ph.length?'<div class="pics">'+ph.map(function(p){return'<figure><img src="'+url(p)+'" alt=""></figure>'}).join("")+'</div>':"")
+        +'</div>';
+    });
+    h+='</section>';
+  });
+  return h;
+}
+
+function setMode(v){
+  MODE=v;document.getElementById("tPot").classList.toggle("on",v==="pot");document.getElementById("tPres").classList.toggle("on",v==="predstavitev");
+  var s=document.getElementById("pgstyle");if(!s){s=document.createElement("style");s.id="pgstyle";document.head.appendChild(s)}
+  s.textContent=v==="predstavitev"?"@media print{@page{size:297mm 210mm;margin:0}}":"@media print{@page{size:A4 portrait;margin:0}}";
+  try{history.replaceState(null,"","?vrsta="+v)}catch(e){}
+  render();
+}
+var DATA=null;
+function render(){
+  if(!DATA)return;
+  document.getElementById("root").innerHTML=MODE==="predstavitev"?presentation(DATA):document_(DATA);
+  document.title="Mesec za dušo · "+(MODE==="predstavitev"?"predstavitev":"celotna pot");
+}
+document.getElementById("tPot").onclick=function(e){e.preventDefault();setMode("pot")};
+document.getElementById("tPres").onclick=function(e){e.preventDefault();setMode("predstavitev")};
+document.getElementById("pr").onclick=function(){window.print()};
+fetch(SB+"/rest/v1/rpc/trip_public_get",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p_key:"mesec-za-dusu"})}).then(function(r){return r.json()}).then(function(d){DATA=d;setMode(MODE)}).catch(function(){document.getElementById("root").innerHTML='<p style="color:#fff;text-align:center;padding:40px">PDF trenutno ni mogoče pripraviti. Poskusi znova.</p>'});
+})();
+</script>
+</body>
+</html>
