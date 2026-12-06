@@ -69,6 +69,36 @@ ul.b li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px
 .doc .day{break-inside:auto}
 .doc .station{margin-top:14px;padding:6px 10px;background:#16120f;color:#fff;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
 .hide{display:none}
+
+/* popotni blog (celotna pot) */
+.flow{padding:0 6mm 4mm;background:var(--paper);color:var(--ink);width:210mm;max-width:calc(100vw - 24px);margin:0 auto;box-sizing:border-box}
+.post{padding:10mm 4mm 6mm;break-inside:auto;color:var(--ink)}
+.post .ph{border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.post .dn{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--shu)}
+.post h2{font:700 26px/1.15 var(--serif);margin:3px 0 2px}
+.post .loc{font:italic 13px var(--serif);color:var(--gold)}
+.post p{font:13px/1.65 var(--serif);margin:0 0 9px;color:#2a2420;orphans:3;widows:3}
+.bp{margin:8px 0 12px;break-inside:avoid}
+.bp figure{margin:0;background:#e9dfcc;border-radius:3px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.bp img{display:block;max-width:100%;height:auto;max-height:120mm;object-fit:contain}
+.bp.two{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.bp.two figure{height:70mm}
+.bp.two img{max-height:70mm}
+.bp.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2mm}
+.bp.grid3 figure{height:44mm}
+.bp.grid3 img{max-height:44mm}
+.zan{margin:10px 0;background:#f2e6cf;border-left:4px solid var(--shu);padding:8px 12px;font:12.5px/1.55 var(--serif);break-inside:avoid}
+.zan b{display:block;font:700 9.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--shu);margin-bottom:3px}
+.chapter{position:relative;width:210mm;max-width:calc(100vw - 24px);margin:0 auto;height:140mm;overflow:hidden;break-after:avoid;background:#16120f;color:#fff;margin:0}
+.chbg{position:absolute;inset:0;background:center/cover no-repeat}
+.chshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.1),rgba(22,18,15,.9))}
+.chtxt{position:absolute;left:16mm;right:16mm;bottom:12mm}
+.chtxt h1{font:700 46px/1 var(--serif);margin:4px 0 6px;color:#fff}
+.kanji2{position:absolute;right:0;top:-70mm;font:700 110px/1 var(--serif);color:rgba(255,255,255,.14)}
+.cover{padding-top:50mm}
+.tocl{columns:1}
+.end{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+@media print{.chapter{break-inside:avoid}.post{break-inside:auto}.post .ph{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -136,22 +166,37 @@ function presentation(d){
   return h;
 }
 
-/* CELOTNA POT: portret, besedilo + slike */
+/* CELOTNA POT: portret, popotni blog: celotni zapisi, slike vmes med odstavki */
+function blogPics(ph){
+  if(!ph.length)return"";
+  if(ph.length===1)return'<figure class="bp one"><img src="'+url(ph[0])+'" alt=""></figure>';
+  if(ph.length===2)return'<div class="bp two">'+ph.map(function(p){return'<figure><img src="'+url(p)+'" alt=""></figure>'}).join("")+'</div>';
+  return'<div class="bp grid3">'+ph.map(function(p){return'<figure><img src="'+url(p)+'" alt=""></figure>'}).join("")+'</div>';
+}
+function dayBlog(s,g){
+  var ph=(s.photos||[]).slice(),all=paras(s.body),texts=all.filter(function(p){return!info(p)});
+  var per=Math.max(1,Math.ceil(ph.length/Math.max(1,texts.length)));
+  var out='';
+  out+='<article class="post"><header class="ph"><div class="dn">Dan '+esc(s.day)+' · '+esc(dw(s.iso))+'</div><h2>'+esc(s.title)+'</h2><div class="loc">'+dl(s.iso)+'  ·  📍 '+esc(g.n)+(KANJI[g.n]?' · '+KANJI[g.n]:'')+'</div></header>';
+  var k=0;
+  all.forEach(function(p){
+    if(info(p)){out+='<aside class="zan"><b>ℹ️ Zanimivost o kraju</b>'+esc(p.replace(/^ℹ️\s*/,'')).replace(/\n/g,'<br>')+'</aside>';return}
+    out+='<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
+    if(k<ph.length){var take=ph.slice(k,k+per);k+=take.length;out+=blogPics(take)}
+  });
+  if(k<ph.length)out+=blogPics(ph.slice(k));
+  return out+'</article>';
+}
 function document_(d){
   var st=d.stories||[],gs=groups(st),total=0;st.forEach(function(s){total+=(s.photos||[]).length});
-  var h='<section class="page port dark" style="min-height:297mm;height:auto"><div class="kicker" style="margin-top:50mm">Potopis</div><h1 style="font-size:56px">Mesec za dušo</h1><div class="meta" style="font-size:17px">Zapiski Magde z Japonske</div><p style="font-size:15px;color:#e6d6b8;margin-top:10mm">3. november – 2. december 2026 · '+gs.length+' postaj · '+st.length+' zapisov · '+total+' fotografij</p><ul class="route" style="columns:1;margin-top:14mm">'+gs.map(function(g){var a=g.days[0].iso,b=g.days[g.days.length-1].iso;return'<li style="color:#f6efe2"><b style="color:#fff">'+esc(g.n)+'</b><span style="color:#e6d6b8">'+dl(a)+(a!==b?" – "+dl(b):"")+'</span></li>'}).join("")+'</ul></section>';
+  var h='<section class="page port cover"><div class="kicker">Potopis</div><h1>Mesec za dušo</h1><div class="meta">Zapiski Magde z Japonske</div><p class="sum">3. november – 2. december 2026 · '+gs.length+' postaj · '+st.length+' zapisov · '+total+' fotografij</p><ul class="route tocl">'+gs.map(function(g){var a=g.days[0].iso,b=g.days[g.days.length-1].iso;return'<li><b>'+esc(g.n)+'</b><span>'+(KANJI[g.n]||'')+' · '+dl(a)+(a!==b?' – '+dl(b):'')+'</span></li>'}).join("")+'</ul></section>';
   gs.forEach(function(g){
-    h+='<section class="page port doc" style="height:auto;min-height:0"><div class="station">📍 Postaja: '+esc(g.n)+(KANJI[g.n]?" · "+KANJI[g.n]:"")+'  ·  '+dl(g.days[0].iso)+(g.days.length>1?" – "+dl(g.days[g.days.length-1].iso):"")+'</div>';
-    g.days.forEach(function(s){
-      var ph=s.photos||[];
-      h+='<div class="day"><div class="dayhead"><div><div class="n">Dan '+esc(s.day)+'</div><h2 style="margin:0;font-size:24px">'+esc(s.title)+'</h2></div><div class="meta" style="margin:0 0 4px;text-align:right">'+esc(dw(s.iso))+', '+dl(s.iso)+'<br>📍 '+esc(g.n)+'</div></div>'
-        +'<div class="txt" style="margin-top:8px">'+paras(s.body).filter(function(p){return!info(p)}).map(function(p){return'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>'}).join("")+'</div>'
-        +infoText(s.body).map(function(x){return'<div class="info"><b>ℹ️ Zanimivost o kraju</b>'+esc(x)+'</div>'}).join("")
-        +(ph.length?'<div class="pics">'+ph.map(function(p){return'<figure><img src="'+url(p)+'" alt=""></figure>'}).join("")+'</div>':"")
-        +'</div>';
-    });
-    h+='</section>';
+    var lead=null;g.days.some(function(s){if(s.photos&&s.photos.length){lead=s.photos[0];return true}});
+    var bg=stationImg(g.n)||(lead?url(lead):"");
+    h+='<section class="chapter"><div class="chbg" style="background-image:url(\''+bg+'\')"></div><div class="chshade"></div><div class="chtxt"><div class="kicker">Postaja</div><div class="kanji2">'+esc(KANJI[g.n]||'')+'</div><h1>'+esc(g.n)+'</h1><div class="meta">'+dl(g.days[0].iso)+(g.days.length>1?' – '+dl(g.days[g.days.length-1].iso):'')+'</div></div></section>';
+    h+='<section class="flow">'+g.days.map(function(s){return dayBlog(s,g)}).join("")+'</section>';
   });
+  h+='<section class="page port dark end"><div class="kicker">Konec</div><h1 style="font-size:50px">ありがとう日本</h1><div class="meta">Hvala, Japonska · Magda, Helena, Marjetica, Ljuba</div></section>';
   return h;
 }
 
